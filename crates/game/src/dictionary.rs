@@ -33,14 +33,27 @@ impl fmt::Debug for Dictionary {
     }
 }
 
-impl Dictionary {
-    pub fn new() -> Self {
-        let words = include_str!("words.txt");
-        let answers = include_str!("answers.txt");
+impl Default for Dictionary {
+    fn default() -> Self {
+        Self::from(include_str!("answers.txt"))
+    }
+}
 
-        let answers = answers
+impl From<&str> for Dictionary {
+    fn from(value: &str) -> Self {
+        Self::from((value, usize::MAX))
+    }
+}
+
+impl From<(&str, usize)> for Dictionary {
+    fn from(value: (&str, usize)) -> Self {
+        let words = include_str!("words.txt");
+
+        let answers = value
+            .0
             .lines()
             .filter(|line| line.len() == 5)
+            .take(value.1)
             .map(|line| {
                 let word = line.to_ascii_uppercase();
                 let bytes = word.as_bytes();
@@ -59,6 +72,12 @@ impl Dictionary {
             .collect();
 
         Self { answers, words }
+    }
+}
+
+impl Dictionary {
+    pub fn words(&self) -> &HashSet<Word> {
+        &self.words
     }
 
     pub fn validate(&self, word: &Word) -> bool {

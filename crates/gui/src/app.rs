@@ -1,21 +1,33 @@
-mod miscs;
-
 use std::collections::HashMap;
 
 use eframe::egui;
 use egui_toast::{Toast, ToastKind, ToastOptions, Toasts};
-
-use crate::game::{
+use game::{
     Game, GameState, Guess, LetterState,
     dictionary::{Dictionary, fmt_word},
     update_keyboard_state,
 };
+
+use crate::miscs;
 
 #[derive(Debug)]
 pub struct App {
     game: Game,
     dictionary: Dictionary,
     current_guess: String,
+}
+
+impl Default for App {
+    fn default() -> Self {
+        let dictionary = Dictionary::default();
+        let game = Game::new(&dictionary);
+
+        Self {
+            dictionary,
+            game,
+            current_guess: String::with_capacity(5),
+        }
+    }
 }
 
 impl eframe::App for App {
@@ -55,17 +67,6 @@ impl eframe::App for App {
 }
 
 impl App {
-    pub fn new() -> Self {
-        let dictionary = Dictionary::new();
-        let game = Game::new(&dictionary);
-
-        Self {
-            dictionary,
-            game,
-            current_guess: String::with_capacity(5),
-        }
-    }
-
     pub fn reset_game(&mut self) {
         self.game = Game::new(&self.dictionary);
         self.current_guess.clear();

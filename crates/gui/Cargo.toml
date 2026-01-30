@@ -1,0 +1,11 @@
+[package]
+name = "gui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+eframe = "0.33.3"
+egui-toast = "0.19.1"
+game = { version = "0.1.0", path = "../game" }

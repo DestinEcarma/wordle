@@ -1,0 +1,38 @@
+[project]
+name = "rl"
+version = "0.1.0"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "gymnasium>=1.2.3",
+    "maturin>=1.11.2",
+    "sb3-contrib>=2.7.1",
+    "stable-baselines3>=2.7.1",
+    "torch>=2.9.1",
+    "torchvision>=0.24.1",
+]
+
+[dependency-groups]
+dev = [
+    "poethepoet>=0.40.0",
+    "tensorboard>=2.20.0",
+]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+
+[tool.poe.tasks]
+add-wordle = "uv run maturin develop -m \"../crates/binding/Cargo.toml\" --release --uv"
+
+[tool.poe.tasks.add-inspect]
+cmd = """
+echo "from typing import Optional
+
+class WordleSession:
+    def __init__(self, answers: Optional[str], vocab_size: Optional[int]) -> None: ...
+    def reset(self) -> list[list[int]]: ...
+    def guess(self, guess: str) -> tuple[list[list[int]], float, bool, str]: ..."
+	def get_observation(self) -> list[list[int]]: ...
+"""
+capture_stdout = "./.venv/lib/python3.13/site-packages/wordle_py/wordle_py.pyi"

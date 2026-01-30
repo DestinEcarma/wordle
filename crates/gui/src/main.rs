@@ -1,5 +1,5 @@
 mod app;
-mod game;
+mod miscs;
 
 use crate::app::App;
 
@@ -9,6 +9,6 @@ fn main() -> eframe::Result<()> {
     eframe::run_native(
         "Wordle",
         native_options,
-        Box::new(|_cc| Ok(Box::new(App::new()))),
+        Box::new(|_cc| Ok(Box::new(App::default()))),
     )
 }

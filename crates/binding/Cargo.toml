@@ -1,0 +1,14 @@
+[package]
+name = "wordle_py"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "wordle_py"
+crate-type = ["cdylib"]
+
+[dependencies]
+game = { version = "0.1.0", path = "../game" }
+pyo3 = "0.27.2"

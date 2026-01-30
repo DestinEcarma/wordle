@@ -1,9 +1,9 @@
-use crate::game::dictionary::error::DictionaryError;
-use crate::game::dictionary::{Dictionary, Word, fmt_word};
+pub mod dictionary;
+
 use std::collections::HashMap;
 use std::fmt;
 
-pub mod dictionary;
+use crate::dictionary::{Dictionary, Word, error::DictionaryError, fmt_word};
 
 pub type Row<T> = [T; 5];
 
